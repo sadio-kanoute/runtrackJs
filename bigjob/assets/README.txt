@@ -1,0 +1,1 @@
+Placez ici vos images, polices et autres assets statiques utilisés par le projet.

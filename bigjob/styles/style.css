@@ -1,0 +1,77 @@
+/* Styles personnalisés pour BigJob */
+:root{
+  --primary:#0d6efd;
+  --muted:#6c757d;
+  --card-bg:#ffffff;
+  --surface:#f8f9fa;
+}
+body{
+  background:var(--surface);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#222;
+}
+.header-gradient{ background: linear-gradient(90deg,#0d6efd 0%, #0b5ed7 100%); }
+.logo-avatar{ width:44px; height:44px; border-radius:8px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-weight:700; color:white; }
+.avatar{ width:56px; height:56px; border-radius:8px; background:#eef6ff; display:flex; align-items:center; justify-content:center; font-weight:600; color:var(--primary); }
+.card{ border-radius:12px; }
+.card.shadow-sm{ box-shadow:0 6px 18px rgba(15,23,42,0.06); }
+
+.calendar-grid{ display:grid; grid-template-columns: repeat(7,1fr); gap:10px; }
+.calendar-tile{ background:var(--card-bg); border-radius:10px; padding:10px; min-height:70px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+.calendar-tile.past{ opacity:0.45; }
+.calendar-tile .date{ font-weight:700; }
+.calendar-tile .weekday{ font-size:0.8rem; color:var(--muted); }
+.badge-count{ background:#e7f1ff; color:var(--primary); padding:4px 8px; border-radius:999px; font-weight:600; font-size:0.8rem; }
+
+#my-requests .d-flex{ background:var(--card-bg); box-shadow:0 2px 8px rgba(15,23,42,0.03); border-radius:10px; padding:12px; }
+
+/* Backoffice table tweaks */
+table.bigjob-table{ width:100%; border-collapse:collapse; }
+table.bigjob-table th, table.bigjob-table td{ padding:12px 8px; border-bottom:1px solid #eef0f3; }
+
+.small-muted{ color:var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 576px){
+  .calendar-grid{ grid-template-columns: repeat(3,1fr); }
+  .avatar{ width:48px; height:48px; }
+  .calendar-tile{ min-height:56px; padding:8px; }
+}
+
+/* Misc */
+a.nav-link.text-white{ opacity:0.95; }
+
+/* Hover & focus polish */
+.calendar-tile{ transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease, background-color 180ms ease, color 180ms ease; cursor:default; }
+.calendar-tile:hover{ transform: translateY(-6px); box-shadow: 0 14px 28px rgba(15,23,42,0.12); cursor:pointer; background: linear-gradient(180deg, rgba(13,110,253,0.95), rgba(9,85,212,0.95)); color: #fff; }
+.calendar-tile:focus{ outline:3px solid rgba(13,110,253,0.14); outline-offset:2px; }
+
+.badge-count{ transition: transform 140ms ease; }
+.calendar-tile:hover .badge-count{ transform: translateY(-2px); background:#fff; color:var(--primary); }
+
+/* Buttons smoother hover */
+.btn{ transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease, background-color 120ms ease, color 120ms ease; }
+.btn:hover, .btn:focus{ transform: translateY(-3px); box-shadow: 0 8px 18px rgba(13,110,253,0.12); filter:brightness(1.02); }
+.btn:active{ transform: translateY(-1px); box-shadow: 0 6px 12px rgba(13,110,253,0.10); }
+
+/* subtle hover on link-like buttons */
+.btn-link{ color:var(--primary); }
+.btn-link:hover{ text-decoration:underline; }
+
+/* logo hover */
+.logo-avatar{ transition: transform 220ms ease, background-color 220ms ease, color 220ms ease; }
+.logo-avatar:hover{ transform: rotate(-6deg) scale(1.03); background-color: rgba(255,255,255,0.18); color: #fff; }
+
+/* form controls focus */
+.form-control:focus{ box-shadow: 0 6px 24px rgba(13,110,253,0.10); border-color: var(--primary); }
+
+/* Navbar link hover: move + color background synced */
+.navbar .nav-link{ transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; border-radius:8px; padding:6px 10px; }
+.navbar .nav-link:hover, .navbar .nav-link:focus{ transform: translateY(-4px); background: rgba(255,255,255,0.08); color: #fff; box-shadow: 0 8px 18px rgba(15,23,42,0.06); }
+.navbar .nav-link:active{ transform: translateY(-2px); }
+
+/* When a calendar tile is hovered, ensure inner text uses white color for readability */
+.calendar-tile:hover .date, .calendar-tile:hover .weekday{ color:#fff; }
+
+/* mark todo done indicator for interactive elements */
+.interactive:focus{ outline: 3px solid rgba(13,110,253,0.12); }

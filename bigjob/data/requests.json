@@ -1,0 +1,11 @@
+{
+  "note": "Fichier de seed pour BigJob. L'application utilise localStorage pour stocker les données dynamiquement. Ce fichier sert d'exemple.",
+  "users": [
+    {"id":1, "name":"Admin LP","email":"admin@laplateforme.io","role":"admin"},
+    {"id":2, "name":"Modérateur LP","email":"mod@laplateforme.io","role":"moderator"},
+    {"id":3, "name":"Alice LP","email":"alice@laplateforme.io","role":"user"}
+  ],
+  "requests": [
+    {"id":1, "userId":3, "date":"2025-11-12", "motif":"Visite", "status":"pending"}
+  ]
+}
